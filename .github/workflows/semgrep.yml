@@ -1,0 +1,47 @@
+name: Semgrep
+
+on:
+  
+  pull_request:
+    branches: [ "prod" ]
+  schedule:
+    - cron: '18 8 * * 1'
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  semgrep:
+    name: Semgrep Scan
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
+    steps:
+      # Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Install Semgrep
+      - name: Install Semgrep
+        run: pip install semgrep
+
+      # ✅ Run Semgrep (FAILS PR if issues found)
+      - name: Run Semgrep CI
+        run: semgrep ci --config=p/ci
+
+      # ✅ Generate SARIF (for GitHub Security tab)
+      - name: Generate SARIF report
+        if: always()
+        run: semgrep scan --config=p/ci --sarif --output=semgrep.sarif
+
+      # ✅ Upload SARIF
+      - name: Upload SARIF file
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep.sarif

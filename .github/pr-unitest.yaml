@@ -1,0 +1,27 @@
+name: React Unit Tests
+
+on:
+  pull_request:
+    branches: [ prod ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run unit tests
+        run: npm test -- --coverage --alluredir=allure-results
+
+      - name: Install Allure CLI
+        run: npm install -g allure-commandline
