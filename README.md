@@ -6,7 +6,7 @@ FULL PROJECT DOCUMENTATION BY SHALINI LINK: https://github.com/shalu212/React-ap
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+## Available Scripts added in a readme file
 
 In the project directory, you can run:
 
